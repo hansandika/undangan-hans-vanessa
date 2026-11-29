@@ -13,6 +13,7 @@ export function Events() {
       <Reveal>
         <article className="rounded-t-[2rem] rounded-b-[5.5rem] border border-gold/30 bg-paper px-6 py-12 text-center shadow-[0_30px_60px_-40px_rgb(111_18_32_/_0.55)]">
           <SectionHeading kicker={t.events.kicker} title={t.events.title} />
+          <p className="mx-auto mt-4 max-w-sm text-sm leading-relaxed text-ink-soft">{t.events.note}</p>
 
           <div className="mt-10 space-y-12">
             {wedding.events.map((event) => {
@@ -31,9 +32,7 @@ export function Events() {
                   <p className="mt-4 text-sm text-ink">{copy.time}</p>
                   <p className={`mt-5 text-[11px] text-gold-deep ${trackingClass(locale)}`}>{t.events.place}</p>
                   <p className="mt-1 font-medium text-ink">{copy.venue}</p>
-                  {copy.address ? (
-                    <p className="mx-auto mt-1 max-w-xs text-sm leading-relaxed text-ink-soft">{copy.address}</p>
-                  ) : null}
+                  <p className="mx-auto mt-1 max-w-xs text-sm leading-relaxed text-ink-soft">{copy.address}</p>
                   <a
                     href={event.mapsUrl}
                     target="_blank"

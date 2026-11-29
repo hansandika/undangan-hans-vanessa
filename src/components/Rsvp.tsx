@@ -139,6 +139,7 @@ export function Rsvp() {
             >
               {t.rsvp.submit}
             </button>
+            <p className="mt-3 text-[11px] leading-relaxed text-ink-soft/75">{t.rsvp.demo}</p>
           </form>
         </div>
       </Reveal>

@@ -30,6 +30,7 @@ export type Copy = {
     openLabel: string
     defaultGuest: string
     guestPrefix: string
+    dateNote: string
   }
   hero: {
     kicker: string
@@ -54,6 +55,7 @@ export type Copy = {
   events: {
     kicker: string
     title: string
+    note: string
     maps: string
     place: string
     calendar: string
@@ -83,6 +85,7 @@ export type Copy = {
     message: string
     messagePlaceholder: string
     submit: string
+    demo: string
     errorName: string
     errorMessage: string
     success: string
