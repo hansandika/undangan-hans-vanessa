@@ -1,6 +1,8 @@
 import { useEffect, useRef, useState } from 'react'
-import { Cover } from './components/Cover'
+import { Boot } from './components/Boot'
+import { BottomNav } from './components/BottomNav'
 import { Couple } from './components/Couple'
+import { Cover } from './components/Cover'
 import { Events } from './components/Events'
 import { Footer } from './components/Footer'
 import { Gallery } from './components/Gallery'
@@ -8,15 +10,30 @@ import { Gift } from './components/Gift'
 import { Hero } from './components/Hero'
 import { LanguageSwitcher } from './components/LanguageSwitcher'
 import { MusicToggle } from './components/MusicToggle'
+import { Portrait } from './components/Portrait'
+import { Reveal } from './components/Reveal'
 import { Rsvp } from './components/Rsvp'
-import { Verse } from './components/Verse'
+import { SaveTheDate } from './components/SaveTheDate'
 import { wedding } from './data/wedding'
+import { useI18n } from './i18n/LocaleContext'
+
+function prefersReducedMotion() {
+  return window.matchMedia('(prefers-reduced-motion: reduce)').matches
+}
 
 export default function App() {
+  const { t } = useI18n()
+  const [bootDone, setBootDone] = useState(() => prefersReducedMotion())
   const [opened, setOpened] = useState(false)
   const [leaving, setLeaving] = useState(false)
   const [playing, setPlaying] = useState(false)
   const audioRef = useRef<HTMLAudioElement | null>(null)
+
+  useEffect(() => {
+    if (bootDone) return
+    const id = window.setTimeout(() => setBootDone(true), 1500)
+    return () => window.clearTimeout(id)
+  }, [bootDone])
 
   useEffect(() => {
     document.body.style.overflow = opened ? '' : 'hidden'
@@ -36,12 +53,18 @@ export default function App() {
 
   function openInvitation() {
     if (leaving || opened) return
-    setLeaving(true)
     playMusic()
+    if (prefersReducedMotion()) {
+      setOpened(true)
+      window.scrollTo(0, 0)
+      return
+    }
+    setLeaving(true)
     window.setTimeout(() => {
       setOpened(true)
-      window.scrollTo({ top: 0, behavior: 'instant' })
-    }, 720)
+      setLeaving(false)
+      window.scrollTo(0, 0)
+    }, 880)
   }
 
   function toggleMusic() {
@@ -56,36 +79,62 @@ export default function App() {
   }
 
   return (
-    <div className="paper-bg min-h-dvh">
+    <div className="paper-bg min-h-dvh lg:grid lg:grid-cols-[minmax(0,1fr)_minmax(320px,480px)]">
       <audio ref={audioRef} src={wedding.music.src} loop preload="auto" />
+      {bootDone ? null : <Boot />}
 
-      {!opened ? (
-        <div
-          className={`fixed inset-0 z-30 transition-transform duration-700 ease-[cubic-bezier(0.76,0,0.24,1)] ${
-            leaving ? '-translate-y-full' : 'translate-y-0'
-          }`}
-        >
-          <Cover onOpen={openInvitation} />
-        </div>
-      ) : null}
+      <aside className="relative hidden lg:sticky lg:top-0 lg:z-10 lg:block lg:h-dvh lg:self-start">
+        <Cover variant="atmosphere" />
+      </aside>
 
-      <main className={opened ? 'opacity-100' : 'pointer-events-none select-none'}>
-        <Hero />
-        <Verse />
-        <Couple />
-        <Events />
-        <Gallery />
-        <Rsvp />
-        <Gift />
-        <Footer />
-      </main>
-
-      {opened ? (
-        <>
-          <div className="fixed right-4 top-4 z-40 sm:right-5">
-            <LanguageSwitcher />
+      <div className="relative min-w-0">
+        {opened ? (
+          <main>
+            <Hero />
+            <Reveal>
+              <Portrait
+                src={wedding.gallery[1]}
+                alt={t.gallery.items[1].alt}
+                position="center 28%"
+              />
+            </Reveal>
+            <SaveTheDate />
+            <Couple />
+            <Reveal>
+              <Portrait
+                src={wedding.gallery[2]}
+                alt={t.gallery.items[2].alt}
+                position="center 35%"
+              />
+            </Reveal>
+            <Events />
+            <Rsvp />
+            <Gallery />
+            <Gift />
+            <Footer />
+            <BottomNav playing={playing} onToggleMusic={toggleMusic} />
+          </main>
+        ) : (
+          <div className={leaving ? 'cover-leave' : undefined}>
+            <Cover onOpen={openInvitation} />
           </div>
-          <MusicToggle playing={playing} onToggle={toggleMusic} />
+        )}
+      </div>
+
+      {bootDone ? (
+        <>
+          <div className="fixed right-4 top-4 z-40">
+            <LanguageSwitcher variant={opened ? 'light' : 'dark'} />
+          </div>
+          <MusicToggle
+            playing={playing}
+            onToggle={toggleMusic}
+            className={
+              opened
+                ? 'fixed bottom-6 left-6 z-40 hidden lg:flex'
+                : 'fixed bottom-6 left-4 z-40'
+            }
+          />
         </>
       ) : null}
     </div>

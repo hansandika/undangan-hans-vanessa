@@ -1,4 +1,5 @@
 import { useI18n } from '../i18n/LocaleContext'
+import { trackingClass } from '../i18n/locale'
 
 type IconProps = {
   className?: string
@@ -44,16 +45,63 @@ export function LatticeCorner({ className = '' }: IconProps) {
   )
 }
 
-export function SectionKicker({ children }: { children: string }) {
-  const { locale } = useI18n()
+export function MoonGate({ className = '' }: IconProps) {
   return (
-    <p
-      className={`text-center text-[11px] font-medium text-gold-deep ${
-        locale === 'zh' ? 'tracking-[0.28em]' : 'uppercase tracking-[0.32em]'
-      }`}
-    >
+    <svg viewBox="0 0 360 640" className={className} fill="none" aria-hidden>
+      <path
+        d="M30 620 V236 C30 118 96 42 180 42 C264 42 330 118 330 236 V620"
+        stroke="currentColor"
+        strokeWidth="1.35"
+      />
+      <path
+        d="M48 620 V244 C48 136 108 64 180 64 C252 64 312 136 312 244 V620"
+        stroke="currentColor"
+        strokeWidth="0.7"
+        opacity="0.7"
+      />
+      <circle cx="180" cy="42" r="7.5" stroke="currentColor" strokeWidth="0.9" />
+      <path d="M180 49.5 V72" stroke="currentColor" strokeWidth="0.7" />
+      <path d="M166 86 h28" stroke="currentColor" strokeWidth="0.6" />
+      <path d="M30 620 h26 M304 620 h26" stroke="currentColor" strokeWidth="1.2" />
+      <path
+        d="M78 170 l5 5 -5 5 -5 -5 Z M282 170 l5 5 -5 5 -5 -5 Z"
+        stroke="currentColor"
+        strokeWidth="0.7"
+      />
+    </svg>
+  )
+}
+
+export function SectionKicker({ children, tone = 'ink' }: { children: string; tone?: 'ink' | 'ivory' }) {
+  const { locale } = useI18n()
+  const color = tone === 'ivory' ? 'text-gold' : 'text-gold-deep'
+  return (
+    <p className={`text-center text-[11px] font-medium ${color} ${trackingClass(locale, 'wide')}`}>
       {children}
     </p>
+  )
+}
+
+export function SectionHeading({
+  kicker,
+  title,
+  tone = 'ink',
+}: {
+  kicker: string
+  title: string
+  tone?: 'ink' | 'ivory'
+}) {
+  const { locale } = useI18n()
+  const titleColor = tone === 'ivory' ? 'text-ivory' : 'text-cinnabar-deep'
+  const style = locale === 'zh' ? 'font-semibold tracking-wide' : 'italic'
+
+  return (
+    <header>
+      <SectionKicker tone={tone}>{kicker}</SectionKicker>
+      <h2 className={`mt-2 px-10 text-center font-display text-4xl leading-tight sm:px-6 sm:text-5xl ${style} ${titleColor}`}>
+        {title}
+      </h2>
+    </header>
   )
 }
 
