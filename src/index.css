@@ -34,12 +34,9 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-html[data-locale='zh'] body {
-  font-family: 'Nunito', 'Noto Sans SC', ui-sans-serif, system-ui, sans-serif;
-}
-
+html[data-locale='zh'] body,
 html[data-locale='zh'] .font-display {
-  font-family: 'Cardo', 'Noto Serif SC', serif;
+  font-family: var(--font-cjk);
 }
 
 body::before {
@@ -47,8 +44,8 @@ body::before {
   pointer-events: none;
   position: fixed;
   inset: 0;
-  z-index: 20;
-  opacity: 0.08;
+  z-index: 80;
+  opacity: 0.14;
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
 }
 
@@ -69,64 +66,14 @@ body::before {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='48' height='48' viewBox='0 0 48 48'%3E%3Cpath d='M0 24h48M24 0v48' stroke='%23d4af37' stroke-opacity='0.18' stroke-width='0.6'/%3E%3Cpath d='M8 8l32 32M40 8L8 40' stroke='%239b1b2e' stroke-opacity='0.08' stroke-width='0.5'/%3E%3C/svg%3E");
 }
 
-.hero-wash {
-  background-color: #f8f1e7;
-  background-image:
-    radial-gradient(ellipse 90% 55% at 50% 18%, rgb(155 27 46 / 0.16), transparent 62%),
-    radial-gradient(ellipse 80% 45% at 50% 100%, rgb(212 175 55 / 0.22), transparent 58%),
-    linear-gradient(180deg, #fbf6ee 0%, #f4e2d2 52%, #f8efe4 100%);
-}
-
-.moon-frame {
-  width: min(72%, 250px);
-  aspect-ratio: 3 / 4;
-  padding: 8px;
-  border-radius: 999px 999px 1.05rem 1.05rem;
-  background: linear-gradient(180deg, #7a1524, #9b1b2e);
-  box-shadow:
-    0 0 0 2px #e4c56a,
-    0 0 0 6px #fff8ec,
-    0 0 0 8px #b08d2a,
-    0 22px 36px -16px rgb(111 18 32 / 0.5);
-}
-
-.moon-frame-tall {
-  width: min(78%, 272px);
-}
-
-.moon-frame img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  border-radius: 999px 999px 0.55rem 0.55rem;
-  object-fit: cover;
-}
-
-.seal {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: 2.75rem;
-  height: 2.75rem;
-  border-radius: 0.7rem;
-  font-family: 'Noto Serif SC', serif;
-  font-size: 1.45rem;
-  line-height: 1;
-  box-shadow:
-    inset 0 0 0 1px rgb(212 175 55 / 0.9),
-    inset 0 0 0 4px transparent,
-    inset 0 0 0 5px rgb(212 175 55 / 0.55),
-    0 10px 18px -12px rgb(111 18 32 / 0.8);
-}
-
 .arch-frame {
   position: relative;
   overflow: hidden;
   border-radius: 999px 999px 1.25rem 1.25rem;
   box-shadow:
-    0 0 0 2px #e4c56a,
-    0 0 0 6px #fff8ec,
-    0 0 0 8px #b08d2a,
+    0 0 0 1px color-mix(in srgb, var(--color-gold) 80%, transparent),
+    0 0 0 7px color-mix(in srgb, var(--color-ivory) 92%, transparent),
+    0 0 0 8px color-mix(in srgb, var(--color-cinnabar) 55%, transparent),
     0 24px 50px -20px rgb(111 18 32 / 0.35);
 }
 
@@ -138,7 +85,6 @@ body::before {
 }
 
 .gold-rule {
-  display: block;
   height: 1px;
   background: linear-gradient(
     90deg,
@@ -245,62 +191,6 @@ select {
   scrollbar-color: var(--color-gold) transparent;
 }
 
-.cover-leave {
-  animation: cover-to-ivory 0.88s ease forwards;
-}
-
-.boot-screen {
-  animation: boot-out 1.5s ease forwards;
-}
-
-.boot-line {
-  transform-origin: center;
-  animation: line-grow 1.05s ease forwards;
-}
-
-.disc-spin {
-  animation: disc-spin 4.8s linear infinite;
-}
-
-@keyframes cover-to-ivory {
-  0% {
-    opacity: 1;
-    filter: none;
-  }
-  45% {
-    filter: brightness(1.55);
-  }
-  100% {
-    opacity: 0;
-    filter: brightness(2.4);
-  }
-}
-
-@keyframes boot-out {
-  0%,
-  62% {
-    opacity: 1;
-  }
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes line-grow {
-  from {
-    transform: scaleX(0);
-  }
-  to {
-    transform: scaleX(1);
-  }
-}
-
-@keyframes disc-spin {
-  to {
-    transform: rotate(360deg);
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -308,11 +198,7 @@ select {
 
   .reveal,
   .cover-enter,
-  .cover-leave,
-  .boot-screen,
-  .boot-line,
-  .float-soft,
-  .disc-spin {
+  .float-soft {
     animation: none !important;
     transition: none !important;
     opacity: 1;

@@ -30,6 +30,7 @@ export type Copy = {
     openLabel: string
     defaultGuest: string
     guestPrefix: string
+    dateNote: string
   }
   hero: {
     kicker: string
@@ -54,9 +55,8 @@ export type Copy = {
   events: {
     kicker: string
     title: string
+    note: string
     maps: string
-    place: string
-    calendar: string
     akad: EventCopy
     resepsi: EventCopy
   }
@@ -64,10 +64,7 @@ export type Copy = {
     kicker: string
     title: string
     close: string
-    previous: string
-    next: string
     dialog: string
-    closing: string
     items: GalleryCopy[]
   }
   rsvp: {
@@ -83,12 +80,11 @@ export type Copy = {
     message: string
     messagePlaceholder: string
     submit: string
+    demo: string
     errorName: string
     errorMessage: string
     success: string
     book: string
-    wishOne: string
-    wishMany: string
     loading: string
     empty: string
   }
@@ -96,8 +92,6 @@ export type Copy = {
     kicker: string
     title: string
     intro: string
-    show: string
-    hide: string
     accountOf: string
     copy: string
     copied: string
@@ -110,20 +104,11 @@ export type Copy = {
   footer: {
     thankYou: string
     closing: string
-    farewell: string
     musicCredit: string
   }
   music: {
     play: string
     pause: string
-  }
-  nav: {
-    label: string
-    home: string
-    events: string
-    gallery: string
-    wishes: string
-    gift: string
   }
   language: {
     label: string

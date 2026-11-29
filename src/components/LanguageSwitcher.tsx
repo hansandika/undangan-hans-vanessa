@@ -14,7 +14,7 @@ export function LanguageSwitcher({ variant = 'light' }: LanguageSwitcherProps) {
     <div
       role="group"
       aria-label={t.language.label}
-      className={`inline-flex items-center rounded-full border px-0.5 py-0.5 text-[10px] tracking-[0.14em] shadow-sm backdrop-blur-md ${
+      className={`inline-flex items-center rounded-full border px-1 py-1 text-[11px] tracking-[0.12em] backdrop-blur-md ${
         dark
           ? 'border-gold/40 bg-ink/35 text-ivory'
           : 'border-gold/35 bg-ivory/90 text-ink-soft shadow-sm'
@@ -28,7 +28,7 @@ export function LanguageSwitcher({ variant = 'light' }: LanguageSwitcherProps) {
             type="button"
             onClick={() => setLocale(code)}
             aria-pressed={active}
-            className={`rounded-full px-2 py-1 font-medium transition ${
+            className={`rounded-full px-2.5 py-1 font-medium transition ${
               active
                 ? dark
                   ? 'bg-cinnabar text-ivory'
