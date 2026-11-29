@@ -25,50 +25,19 @@ export function HappinessDivider({ className = '' }: IconProps) {
 
 export function CloudMark({ className = 'h-8 w-16' }: IconProps) {
   return (
-    <svg viewBox="0 0 80 32" className={className} fill="currentColor" aria-hidden>
-      <path
-        d="M8 20c0-5 4-9 10-9 1.2-4.5 5.4-8 10.6-8 4.4 0 8.2 2.5 10 6.2C41 6.5 45 4 50 4c6.6 0 12 5 12.8 11.4 5 .6 8.2 4.8 8.2 9.6 0 5.5-4.5 10-10 10H16C10.5 35 6 30.5 6 25c0-1.8.7-3.5 2-5Z"
-        opacity="0.85"
-      />
+    <svg viewBox="0 0 128 52" className={className} fill="currentColor" aria-hidden>
+      <path d="M20 40c-7.4 0-13-5-13-11.6 0-5.2 3.4-9.6 8.2-11.2C16.6 10 22.4 4 30 4c5.6 0 10.4 3.2 12.8 7.8 2-3.2 5.6-5.4 9.8-5.4 7 0 12.6 5.2 13.4 12 .8-.2 1.8-.3 2.8-.3 7.6 0 13.8 5.8 13.8 13.2S76.4 44 68.8 44H26.2C22.6 44 20 42.2 20 40Z" />
+      <path d="M46 36c-5.2 0-9-3.4-9-8 0-3.6 2.4-6.6 5.6-7.6C43.4 16.2 47.2 12.4 52.2 12.4c3.6 0 6.8 2 8.4 5 1.4-2.2 3.8-3.6 6.6-3.6 4.6 0 8.2 3.4 8.8 7.8.6-.1 1.2-.2 1.8-.2 5 0 9 3.8 9 8.6S82 44 77 44H50.2C48 44 46 40.4 46 36Z" opacity="0.55" />
     </svg>
   )
 }
 
-export function LatticeCorner({ className = '' }: IconProps) {
+export function HappinessSeal({ className = '', tone = 'cinnabar' }: IconProps & { tone?: 'cinnabar' | 'ivory' }) {
+  const toneClass = tone === 'ivory' ? 'bg-ivory text-cinnabar' : 'bg-cinnabar text-ivory'
   return (
-    <svg viewBox="0 0 72 72" className={className} fill="none" aria-hidden>
-      <path d="M8 8h40M8 8v40" stroke="currentColor" strokeWidth="1.2" />
-      <path d="M8 20h20V8M20 8v28h-12" stroke="currentColor" strokeWidth="0.8" opacity="0.7" />
-      <path d="M14 14h14v14H14Z" stroke="currentColor" strokeWidth="0.7" opacity="0.55" />
-      <circle cx="21" cy="21" r="3.2" stroke="currentColor" strokeWidth="0.8" />
-    </svg>
-  )
-}
-
-export function MoonGate({ className = '' }: IconProps) {
-  return (
-    <svg viewBox="0 0 360 640" className={className} fill="none" aria-hidden>
-      <path
-        d="M30 620 V236 C30 118 96 42 180 42 C264 42 330 118 330 236 V620"
-        stroke="currentColor"
-        strokeWidth="1.35"
-      />
-      <path
-        d="M48 620 V244 C48 136 108 64 180 64 C252 64 312 136 312 244 V620"
-        stroke="currentColor"
-        strokeWidth="0.7"
-        opacity="0.7"
-      />
-      <circle cx="180" cy="42" r="7.5" stroke="currentColor" strokeWidth="0.9" />
-      <path d="M180 49.5 V72" stroke="currentColor" strokeWidth="0.7" />
-      <path d="M166 86 h28" stroke="currentColor" strokeWidth="0.6" />
-      <path d="M30 620 h26 M304 620 h26" stroke="currentColor" strokeWidth="1.2" />
-      <path
-        d="M78 170 l5 5 -5 5 -5 -5 Z M282 170 l5 5 -5 5 -5 -5 Z"
-        stroke="currentColor"
-        strokeWidth="0.7"
-      />
-    </svg>
+    <span className={`seal ${toneClass} ${className}`} aria-hidden>
+      囍
+    </span>
   )
 }
 
@@ -98,7 +67,7 @@ export function SectionHeading({
   return (
     <header>
       <SectionKicker tone={tone}>{kicker}</SectionKicker>
-      <h2 className={`mt-2 px-10 text-center font-display text-4xl leading-tight sm:px-6 sm:text-5xl ${style} ${titleColor}`}>
+      <h2 className={`mt-2 px-2 text-center font-display text-4xl leading-tight sm:text-5xl ${style} ${titleColor}`}>
         {title}
       </h2>
     </header>

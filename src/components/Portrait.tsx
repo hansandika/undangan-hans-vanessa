@@ -11,7 +11,7 @@ export function Portrait({ src, alt, position = 'center' }: PortraitProps) {
         src={src}
         alt={alt}
         style={{ objectPosition: position }}
-        className="h-[78vh] min-h-[520px] w-full object-cover"
+        className="h-[68vh] max-h-[620px] min-h-[420px] w-full object-cover"
       />
     </figure>
   )
