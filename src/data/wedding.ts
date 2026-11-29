@@ -7,13 +7,13 @@ export const wedding = {
       name: 'Hans Andika',
       shortName: 'Hans',
       photo: '/images/hans-vanessa-5.jpg',
-      photoPosition: 'center 38%',
+      photoPosition: 'center 20%',
     },
     bride: {
       name: 'Vanessa',
       shortName: 'Vanessa',
       photo: '/images/hans-vanessa-4.jpg',
-      photoPosition: 'center 62%',
+      photoPosition: 'center 30%',
     },
   },
 
@@ -65,12 +65,9 @@ export const wedding = {
   },
 } as const
 
-export function guestFromQuery(): string | null {
-  if (typeof window === 'undefined') return null
-  const trimmed = new URLSearchParams(window.location.search).get('to')?.trim()
-  return trimmed ? trimmed : null
-}
-
 export function getGuestName(fallback: string): string {
-  return guestFromQuery() ?? fallback
+  if (typeof window === 'undefined') return fallback
+  const value = new URLSearchParams(window.location.search).get('to')
+  const trimmed = value?.trim()
+  return trimmed && trimmed.length > 0 ? trimmed : fallback
 }

@@ -47,8 +47,6 @@ const id: Copy = {
     title: 'Acara',
     note: 'Mohon sesuaikan tanggal, jam, dan lokasi sebelum undangan dibagikan.',
     maps: 'Lihat Lokasi',
-    place: 'Bertempat di',
-    calendar: 'Simpan di Kalender',
     akad: {
       title: 'Akad Nikah',
       subtitle: 'Ikatan suci di hadapan yang terkasih',
@@ -68,10 +66,7 @@ const id: Copy = {
     kicker: 'Galeri',
     title: 'Momen kami',
     close: 'Tutup',
-    previous: 'Sebelumnya',
-    next: 'Berikutnya',
     dialog: 'Foto galeri',
-    closing: 'Momen yang kami simpan, untuk hari yang kami nantikan.',
     items: [
       { alt: 'Hans dan Vanessa di cermin lengkung', caption: 'Sebuah bingkai, dua hati' },
       { alt: 'Potret film vintage Hans dan Vanessa', caption: 'Cahaya yang lembut' },
@@ -99,8 +94,6 @@ const id: Copy = {
     errorMessage: 'Mohon tuliskan ucapan atau doa.',
     success: 'Terima kasih, ucapan Anda sudah tersimpan.',
     book: 'Buku tamu',
-    wishOne: '1 ucapan',
-    wishMany: '{count} ucapan',
     loading: 'Memuat ucapan...',
     empty: 'Belum ada ucapan. Jadilah yang pertama memberikan doa restu.',
   },
@@ -109,8 +102,6 @@ const id: Copy = {
     title: 'Angpao digital',
     intro:
       'Doa restu Anda sudah lebih dari cukup. Apabila berkenan memberikan tanda kasih, kami sediakan informasi berikut.',
-    show: 'Lihat Rekening',
-    hide: 'Tutup Rekening',
     accountOf: 'a.n.',
     copy: 'Salin Nomor',
     copied: 'Tersalin',
@@ -124,20 +115,11 @@ const id: Copy = {
     thankYou:
       'Merupakan suatu kehormatan dan kebahagiaan bagi kami apabila Bapak/Ibu/Saudara/i berkenan hadir dan memberikan doa restu.',
     closing: 'Dengan kasih,',
-    farewell: 'Sampai berjumpa di hari bahagia kami.',
     musicCredit: 'Musik: Canon in D Major — Kevin MacLeod (incompetech.com)',
   },
   music: {
     play: 'Putar musik',
     pause: 'Matikan musik',
-  },
-  nav: {
-    label: 'Navigasi undangan',
-    home: 'Beranda',
-    events: 'Acara',
-    gallery: 'Galeri',
-    wishes: 'Ucapan',
-    gift: 'Hadiah',
   },
   language: {
     label: 'Bahasa',
@@ -190,8 +172,6 @@ const en: Copy = {
     title: 'The Celebration',
     note: 'Please update the date, time, and venues before sharing this invitation.',
     maps: 'View Map',
-    place: 'Held at',
-    calendar: 'Add to Calendar',
     akad: {
       title: 'Wedding Ceremony',
       subtitle: 'Our vows before those we love',
@@ -211,10 +191,7 @@ const en: Copy = {
     kicker: 'Gallery',
     title: 'Our moments',
     close: 'Close',
-    previous: 'Previous',
-    next: 'Next',
     dialog: 'Gallery photo',
-    closing: 'Moments we kept, for the day we are waiting on.',
     items: [
       { alt: 'Hans and Vanessa in an arched mirror', caption: 'One frame, two hearts' },
       { alt: 'Vintage film portrait of Hans and Vanessa', caption: 'Soft light' },
@@ -241,8 +218,6 @@ const en: Copy = {
     errorMessage: 'Please write a short message.',
     success: 'Thank you — your wishes have been saved.',
     book: 'Guestbook',
-    wishOne: '1 wish',
-    wishMany: '{count} wishes',
     loading: 'Loading messages...',
     empty: 'No messages yet. Be the first to leave a blessing.',
   },
@@ -251,8 +226,6 @@ const en: Copy = {
     title: 'A token of joy',
     intro:
       'Your blessing is more than enough. Should you wish to send a gift, our details are below.',
-    show: 'View Accounts',
-    hide: 'Hide Accounts',
     accountOf: 'a/n',
     copy: 'Copy Number',
     copied: 'Copied',
@@ -266,20 +239,11 @@ const en: Copy = {
     thankYou:
       'It will be our honour and joy if you are able to attend and offer your blessing.',
     closing: 'With love,',
-    farewell: 'Until we meet on our happy day.',
     musicCredit: 'Music: Canon in D Major — Kevin MacLeod (incompetech.com)',
   },
   music: {
     play: 'Play music',
     pause: 'Pause music',
-  },
-  nav: {
-    label: 'Invitation',
-    home: 'Home',
-    events: 'Events',
-    gallery: 'Gallery',
-    wishes: 'Wishes',
-    gift: 'Gift',
   },
   language: {
     label: 'Language',
@@ -331,8 +295,6 @@ const zh: Copy = {
     title: '婚礼日程',
     note: '分享请柬前，请先确认日期、时间与场地。',
     maps: '查看地图',
-    place: '地点',
-    calendar: '加入日历',
     akad: {
       title: '结婚典礼',
       subtitle: '在至亲面前许下盟约',
@@ -352,10 +314,7 @@ const zh: Copy = {
     kicker: '相册',
     title: '我们的时光',
     close: '关闭',
-    previous: '上一张',
-    next: '下一张',
     dialog: '相册照片',
-    closing: '我们珍藏这些片刻，只为等待这一天。',
     items: [
       { alt: 'Hans 与 Vanessa 在拱形镜前', caption: '一框两心' },
       { alt: 'Hans 与 Vanessa 的胶片肖像', caption: '柔光' },
@@ -382,8 +341,6 @@ const zh: Copy = {
     errorMessage: '请写下祝福或寄语。',
     success: '谢谢，您的祝福已保存。',
     book: '宾客留言',
-    wishOne: '1 则祝福',
-    wishMany: '{count} 则祝福',
     loading: '正在载入...',
     empty: '尚无留言。欢迎您写下第一句祝福。',
   },
@@ -391,8 +348,6 @@ const zh: Copy = {
     kicker: '礼金',
     title: '红包心意',
     intro: '您的祝福已足够丰厚。若愿致赠心意，账户信息如下。',
-    show: '查看账户',
-    hide: '收起账户',
     accountOf: '户名',
     copy: '复制账号',
     copied: '已复制',
@@ -405,20 +360,11 @@ const zh: Copy = {
   footer: {
     thankYou: '若蒙光临并赐福，将是我们莫大的荣幸与喜悦。',
     closing: '敬上',
-    farewell: '愿在喜日与您相见。',
     musicCredit: '音乐：D大调卡农 — Kevin MacLeod（incompetech.com）',
   },
   music: {
     play: '播放音乐',
     pause: '暂停音乐',
-  },
-  nav: {
-    label: '请柬导航',
-    home: '首页',
-    events: '日程',
-    gallery: '相册',
-    wishes: '祝福',
-    gift: '礼金',
   },
   language: {
     label: '语言',

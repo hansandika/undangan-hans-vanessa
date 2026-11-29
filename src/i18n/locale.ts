@@ -34,11 +34,6 @@ export function dateLocale(locale: Locale): string {
   return 'en-GB'
 }
 
-export function trackingClass(locale: Locale, size: 'wide' | 'tight' = 'tight'): string {
-  if (locale === 'zh') return size === 'wide' ? 'tracking-[0.24em]' : 'tracking-[0.12em]'
-  return size === 'wide' ? 'uppercase tracking-[0.28em]' : 'uppercase tracking-[0.16em]'
-}
-
 export function formatWeddingDate(iso: string, locale: Locale): string {
   return new Intl.DateTimeFormat(dateLocale(locale), {
     weekday: 'long',
